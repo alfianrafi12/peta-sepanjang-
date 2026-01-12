@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Website Profil Desa Sepanjang, Kecamatan Taman, Kabupaten Sidoarjo, Jawa Timur, Indonesia">
+    <title>Desa Sepanjang - Sidoarjo, Jawa Timur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5f4a;
+            --primary-light: #2d8a6e;
+            --primary-dark: #0d3d2f;
+            --secondary: #f0a500;
+            --accent: #e7b10a;
+            --bg-dark: #0a1628;
+            --bg-darker: #060d17;
+            --text-light: #ffffff;
+            --text-muted: #b8c5d6;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 40px rgba(26, 95, 74, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, var(--primary-dark) 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(26, 95, 74, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(240, 165, 0, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(30px, -30px) rotate(5deg);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) rotate(-3deg);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.7rem 5%;
+            background: rgba(10, 22, 40, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--text-light) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--text-light);
+            box-shadow: 0 10px 30px rgba(26, 95, 74, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(26, 95, 74, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-light);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(26, 95, 74, 0.2) 0%, transparent 70%);
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatCircle 8s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: 10%;
+            left: -5%;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatCircle {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(20px, -20px) scale(1.1);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-img-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .about-img-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 95, 74, 0.3) 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        .about-img-container img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-floating-card {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 2;
+        }
+
+        .about-floating-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .about-floating-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-floating-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content h2 span {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .about-feature i {
+            color: var(--primary-light);
+            font-size: 1.3rem;
+        }
+
+        .about-feature span {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Potensi Section */
+        .potensi-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .potensi-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .potensi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 95, 74, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .potensi-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .potensi-card:hover::before {
+            opacity: 1;
+        }
+
+        .potensi-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .potensi-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .potensi-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Fasilitas Section */
+        .fasilitas-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .fasilitas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .fasilitas-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .fasilitas-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .fasilitas-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            flex-shrink: 0;
+        }
+
+        .fasilitas-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .fasilitas-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Map Section */
+        .map-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .map-wrapper {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: 16px;
+            border: none;
+        }
+
+        .map-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .map-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .map-info-item i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .map-info-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .map-info-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-form-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2rem;
+        }
+
+        .contact-form-container h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(26, 95, 74, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-darker);
+            padding: 60px 5% 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--text-light) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--text-light);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-description {
+                margin: 0 auto 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-floating-card {
+                position: relative;
+                bottom: 0;
+                right: 0;
+                margin-top: 1rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 22, 40, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .map-wrapper iframe {
+                height: 350px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Desa Sepanjang</h1>
+                    <span>Sidoarjo, Jawa Timur</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#potensi">Potensi</a></li>
+                <li><a href="#fasilitas">Fasilitas</a></li>
+                <li><a href="#peta">Peta</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="floating-elements">
+            <div class="floating-circle"></div>
+            <div class="floating-circle"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Sidoarjo, Jawa Timur, Indonesia
+                </div>
+                <h1 class="hero-title">
+                    Selamat Datang di<br>
+                    <span>Desa Sepanjang</span>
+                </h1>
+                <p class="hero-description">
+                    Desa yang asri dan berkembang dengan potensi pertanian, industri kecil, dan keramahtamahan warga
+                    yang menjadi ciri khas masyarakat Jawa Timur.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5,000+</span>
+                        <span class="stat-label">Penduduk</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">RT</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">RW</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#tentang" class="btn btn-primary">
+                        <i class="fas fa-info-circle"></i>
+                        Jelajahi Desa
+                    </a>
+                    <a href="#peta" class="btn btn-secondary">
+                        <i class="fas fa-map"></i>
+                        Lihat Peta
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80"
+                        alt="Desa Sepanjang">
+                    <div class="hero-card-content">
+                        <h3>Keindahan Desa Sepanjang</h3>
+                        <p>Pemandangan asri dengan hamparan sawah dan budaya yang terjaga</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang">
+        <div class="about-grid fade-in">
+            <div class="about-image">
+                <div class="about-img-container">
+                    <img src="https://images.unsplash.com/photo-1604537466158-719b1972feb8?w=600&q=80"
+                        alt="Tentang Desa Sepanjang">
+                </div>
+                <div class="about-floating-card">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>Desa Maju</h4>
+                        <p>Terus Berkembang</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Tentang <span>Desa Sepanjang</span></h2>
+                <p>
+                    Desa Sepanjang merupakan salah satu desa yang terletak di Kecamatan Taman, Kabupaten Sidoarjo,
+                    Provinsi Jawa Timur. Desa ini memiliki sejarah panjang dan kaya akan budaya Jawa yang masih
+                    dilestarikan hingga saat ini.
+                </p>
+                <p>
+                    Dengan letak geografis yang strategis, Desa Sepanjang berkembang menjadi wilayah yang dinamis dengan
+                    berbagai potensi ekonomi, mulai dari pertanian, perdagangan, hingga industri rumahan yang menjadi
+                    tulang punggung perekonomian warga.
+                </p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-users"></i>
+                        <span>Masyarakat Ramah</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-leaf"></i>
+                        <span>Lingkungan Asri</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-landmark"></i>
+                        <span>Budaya Terjaga</span>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-road"></i>
+                        <span>Akses Mudah</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Potensi Section -->
+    <section id="potensi">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-star"></i>
+                Potensi Desa
+            </div>
+            <h2 class="section-title">Potensi Unggulan Desa</h2>
+            <p class="section-description">
+                Berbagai potensi yang dimiliki Desa Sepanjang untuk mendukung kesejahteraan masyarakat
+            </p>
+        </div>
+        <div class="potensi-grid fade-in">
+            <div class="potensi-card">
+                <div class="potensi-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Pertanian</h3>
+                <p>Lahan pertanian yang subur menghasilkan berbagai komoditas pangan seperti padi, sayuran, dan
+                    buah-buahan lokal berkualitas.</p>
+            </div>
+            <div class="potensi-card">
+                <div class="potensi-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>UMKM</h3>
+                <p>Usaha Mikro Kecil Menengah yang berkembang pesat dengan berbagai produk kerajinan dan kuliner khas
+                    daerah.</p>
+            </div>
+            <div class="potensi-card">
+                <div class="potensi-icon">
+                    <i class="fas fa-fish"></i>
+                </div>
+                <h3>Peternakan & Perikanan</h3>
+                <p>Budidaya ikan dan ternak yang menjadi sumber protein dan penghasilan tambahan bagi warga desa.</p>
+            </div>
+            <div class="potensi-card">
+                <div class="potensi-icon">
+                    <i class="fas fa-gopuram"></i>
+                </div>
+                <h3>Wisata Budaya</h3>
+                <p>Tradisi dan kebudayaan Jawa yang masih lestari menjadi daya tarik wisata budaya yang unik.</p>
+            </div>
+            <div class="potensi-card">
+                <div class="potensi-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Gotong Royong</h3>
+                <p>Semangat gotong royong yang tinggi menjadi modal sosial dalam membangun desa secara bersama-sama.</p>
+            </div>
+            <div class="potensi-card">
+                <div class="potensi-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Pendidikan</h3>
+                <p>Fasilitas pendidikan yang memadai untuk mendukung generasi muda dalam meraih masa depan yang cerah.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas Section -->
+    <section id="fasilitas">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-building"></i>
+                Fasilitas
+            </div>
+            <h2 class="section-title">Fasilitas Desa</h2>
+            <p class="section-description">
+                Berbagai fasilitas umum yang tersedia untuk melayani kebutuhan masyarakat
+            </p>
+        </div>
+        <div class="fasilitas-container fade-in">
+            <div class="fasilitas-grid">
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Balai Desa</h4>
+                        <p>Pusat pelayanan administrasi</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Masjid</h4>
+                        <p>Tempat ibadah umat Muslim</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Sekolah Dasar</h4>
+                        <p>Pendidikan dasar</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>PAUD/TK</h4>
+                        <p>Pendidikan anak usia dini</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Posyandu</h4>
+                        <p>Pelayanan kesehatan</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Lapangan Olahraga</h4>
+                        <p>Fasilitas rekreasi</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Balai RT/RW</h4>
+                        <p>Pusat kegiatan warga</p>
+                    </div>
+                </div>
+                <div class="fasilitas-item">
+                    <div class="fasilitas-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="fasilitas-info">
+                        <h4>Perpustakaan Desa</h4>
+                        <p>Sarana literasi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="peta">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-map-marked-alt"></i>
+                Lokasi
+            </div>
+            <h2 class="section-title">Peta Desa Sepanjang</h2>
+            <p class="section-description">
+                Temukan lokasi Desa Sepanjang dan wilayah sekitarnya
+            </p>
+        </div>
+        <div class="map-container fade-in">
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/d/u/0/embed?mid=18CdS_lGkYSdq5xbLeDYPtg3Lz3HfD_s&ehbc=2E312F"
+                    width="640" height="480"></iframe>
+                <div class="map-info">
+                    <div class="map-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Desa Sepanjang, Kec. Taman, Sidoarjo</p>
+                        </div>
+                    </div>
+                    <div class="map-info-item">
+                        <i class="fas fa-province"></i>
+                        <div>
+                            <h4>Provinsi</h4>
+                            <p>Jawa Timur, Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="map-info-item">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <h4>Kode Pos</h4>
+                            <p>61257</p>
+                        </div>
+                    </div>
+                    <div class="map-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Jam Pelayanan</h4>
+                            <p>Senin - Jumat, 08:00 - 15:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-envelope"></i>
+                Kontak
+            </div>
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="section-description">
+                Silakan hubungi kami untuk informasi lebih lanjut tentang Desa Sepanjang
+            </p>
+        </div>
+        <div class="contact-grid fade-in">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Alamat Kantor</h4>
+                        <p>Jl. Raya Sepanjang No. 01<br>Kelurahan Sepanjang, Kec. Taman<br>Kabupaten Sidoarjo, Jawa
+                            Timur 61257</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Telepon</h4>
+                        <p>(031) 7881234</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>desasepanjang@sidoarjokab.go.id</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Jam Operasional</h4>
+                        <p>Senin - Jumat: 08:00 - 15:00<br>Sabtu - Minggu: Tutup</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-container">
+                <h3>Kirim Pesan</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Masukkan alamat email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subjek</label>
+                        <input type="text" id="subject" name="subject" placeholder="Masukkan subjek pesan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" name="message" placeholder="Tulis pesan Anda di sini..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Pesan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Desa Sepanjang</h3>
+                <p>
+                    Desa yang terus berkembang dengan semangat gotong royong dan kearifan lokal untuk mewujudkan
+                    kesejahteraan masyarakat.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Tautan Cepat</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Desa</a></li>
+                    <li><a href="#potensi">Potensi Desa</a></li>
+                    <li><a href="#fasilitas">Fasilitas</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Layanan</h4>
+                <ul>
+                    <li><a href="#">Administrasi Desa</a></li>
+                    <li><a href="#">Pengaduan Warga</a></li>
+                    <li><a href="#">Informasi Publik</a></li>
+                    <li><a href="#">Galeri Kegiatan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Jl. Raya Sepanjang</a></li>
+                    <li><a href="tel:+62317881234"><i class="fas fa-phone"></i> (031) 7881234</a></li>
+                    <li><a href="mailto:desasepanjang@sidoarjokab.go.id"><i class="fas fa-envelope"></i> Email Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Desa Sepanjang. Hak Cipta Dilindungi.</p>
+            <p>Kecamatan Taman, Kabupaten Sidoarjo, Jawa Timur, Indonesia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.');
+            contactForm.reset();
+        });
+
+        // Animate stats on scroll
+        const animateStats = () => {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent.replace(/[^0-9]/g, ''));
+                let current = 0;
+                const increment = target / 50;
+                const suffix = stat.textContent.includes('+') ? '+' : '';
+
+                const updateCount = () => {
+                    if (current < target) {
+                        current += increment;
+                        stat.textContent = Math.ceil(current).toLocaleString() + suffix;
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        stat.textContent = target.toLocaleString() + suffix;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger stats animation when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        heroObserver.observe(document.querySelector('.hero'));
+    </script>
+</body>
+
+</html>
